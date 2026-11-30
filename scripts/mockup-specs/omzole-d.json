@@ -22,8 +22,9 @@
  ],
  "pack": "20 x 10 Capsules",
  "panel": {
-  "color": "#D0006F",
-  "outer": true
+  "color": "#8B008B",
+  "outer": true,
+  "plus_a": "#F1A7DC"
  },
  "strength": "20 mg + 10 mg",
  "side": {

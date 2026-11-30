@@ -12,7 +12,7 @@ Brand line is a little smaller than the generic name (21:24); strength shows act
 Usage: python3 scripts/make-mockup.py <spec.json> <outdir>
 spec keys: slug, kind ("carton" | "bottle"), L, W, H (mm; bottle: label L x H), rx, generic [lines],
   brand [[text, "" | "sup"], ...], brand_sub (optional), pack, seal (bool),
-  panel {color, frac, lines [..], rotate (bool)}, side {lines [..], box [..]} (carton only)
+  panel {color, frac, lines [..], rotate (bool), plus_a (optional "+a" colour on outer cartons)}, side {lines [..], box [..]} (carton only)
 Writes <slug>.png/.webp (3D view) and <slug>-front.png.
 """
 import importlib.util
@@ -132,7 +132,7 @@ def front(spec, Lmm, Hmm):
         a = Image.open(os.path.join(ASSETS, "plus-a.png")).convert("L")
         ah = min(H * 0.5, W * 0.28 * a.height / a.width)  # same size as on the live ACEELO outer
         a = a.resize((round(a.width * ah / a.height), round(ah)), Image.LANCZOS)
-        stamp(img, a, hexrgb(p["color"]), W - a.width * 1.02, H - a.height * 0.95)  # ~5% bleeds off the bottom, as on the patch packs
+        stamp(img, a, hexrgb(p.get("plus_a", p["color"])), W - a.width * 1.02, H - a.height * 0.95)  # ~5% bleeds off the bottom, as on the patch packs
     else:
         img.paste(Image.new("RGB", (pw, H), hexrgb(p["color"])), (px0, 0))
     if p.get("lines"):

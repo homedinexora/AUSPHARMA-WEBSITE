@@ -108,7 +108,7 @@ the brand teal for buttons, links or headings. Same therapy, same colour, everyw
 | Anti-infectives | `#44883E` | **`#3D7A37`** (pack green fails AA with white text) | `#ADDC91` | Proposed |
 | Pain, fever & inflammation | `#B94700` | same | `#FDBE87` | Proposed |
 | Respiratory & anti-allergy | `#007F75` | same | `#7CE0D3` | Proposed |
-| Gastro | `#D0006F` | same | `#F1A7DC` | Proposed |
+| Gastro | `#8B008B` (dark magenta, exact code from AUSPHARMA, 30 Nov 2026; was 226 C `#D0006F`) | same | `#F1A7DC` | Proposed |
 | CNS / Neuro | `#6A2C91` | same | `#C5B4E3` | Proposed |
 | Dermatology | `#1D252D` (Pantone 433 C, charcoal) | same | `#E5BEAE` (Pantone 7520 C, skin beige) | Proposed |
 | Bone health | `#00205B` (Pantone 281 C, from the Bone Plus packs) | same | `#C3D7EE` | Website only, not in the colour guide |
