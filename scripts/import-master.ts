@@ -235,7 +235,7 @@ const CONFIRMED: Record<string, Partial<typeof products.$inferInsert>> = {
     gtin: "8906219880131",
     brand: "AQURIS",
     brandName: "+Aquris Telartan Beta", // name as instructed by AUSPHARMA (2026-11-17)
-    packSize: "15's", // AUSPHARMA: 15 per strip (current artworks still print 1 x 10)
+    packSize: "10's", // 1 x 10 per the revised artwork; AUSPHARMA confirmed 10's on 2026-11-30 (briefly 15's)
     composition:
       "Each film coated bilayered tablet contains: Telmisartan IP 40 mg; Metoprolol Succinate IP 23.75 mg eq. to Metoprolol Tartrate 25 mg (as Extended Release Form). Colours: Red Oxide of Iron & Titanium Dioxide IP", // from the cartons
     manufacturerId: "MFR-PURECURE",
