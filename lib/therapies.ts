@@ -31,7 +31,8 @@ export const therapies: readonly Therapy[] = [
   { slug: "anti-infectives", name: "Anti-infectives", panel: "#44883E", web: "#3D7A37", tint: "#ADDC91", status: "proposed" },
   { slug: "pain-fever-inflammation", name: "Pain, fever & inflammation", panel: "#B94700", web: "#B94700", tint: "#FDBE87", status: "proposed" },
   { slug: "respiratory-allergy", name: "Respiratory & anti-allergy", panel: "#007F75", web: "#007F75", tint: "#7CE0D3", status: "proposed" },
-  { slug: "gastro", name: "Gastro", panel: "#D0006F", web: "#D0006F", tint: "#F1A7DC", status: "proposed" },
+  // Dark magenta #8B008B: exact colour code from AUSPHARMA (30 Nov 2026), replaces Pantone 226 C #D0006F.
+  { slug: "gastro", name: "Gastro", panel: "#8B008B", web: "#8B008B", tint: "#F1A7DC", status: "proposed" },
   { slug: "cns-neuro", name: "CNS / Neuro", panel: "#6A2C91", web: "#6A2C91", tint: "#C5B4E3", status: "proposed" },
   // Cyber Oak guide (docs/design/therapy-colour-guide-cyber-oak.docx): Pantone 433 C charcoal, "+a" in 7520 C.
   { slug: "dermatology", name: "Dermatology", panel: "#1D252D", web: "#1D252D", tint: "#E5BEAE", status: "proposed" },
