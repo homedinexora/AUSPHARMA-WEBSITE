@@ -231,8 +231,8 @@ const CONFIRMED: Record<string, Partial<typeof products.$inferInsert>> = {
   },
   // AUSTEL BETA in the ERP, printed as "+aquris Telartan Beta": foil, mono and outer carton received 2026-11-16;
   // barcode + QR decoded; Rx + Schedule H box + telmisartan pregnancy warning.
-  // New GTIN 8906219880322 for the 10's pack (AUSPHARMA, 2026-12-03). The earlier 8906219880131 URL stays alive as a
-  // permanent redirect in next.config.ts: QR URLs printed on packs must never stop working.
+  // New GTIN 8906219880322 for the 10's pack (AUSPHARMA, 2026-12-03). The earlier 8906219880131 is retired on
+  // AUSPHARMA's instruction (2026-12-03): its URL shows "product not found" and does not redirect.
   AUS0101: {
     gtin: "8906219880322",
     brand: "AQURIS",
