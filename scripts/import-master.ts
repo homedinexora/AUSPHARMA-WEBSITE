@@ -231,8 +231,10 @@ const CONFIRMED: Record<string, Partial<typeof products.$inferInsert>> = {
   },
   // AUSTEL BETA in the ERP, printed as "+aquris Telartan Beta": foil, mono and outer carton received 2026-11-16;
   // barcode + QR decoded; Rx + Schedule H box + telmisartan pregnancy warning.
+  // New GTIN 8906219880322 for the 10's pack (AUSPHARMA, 2026-12-03). The earlier 8906219880131 URL stays alive as a
+  // permanent redirect in next.config.ts: QR URLs printed on packs must never stop working.
   AUS0101: {
-    gtin: "8906219880131",
+    gtin: "8906219880322",
     brand: "AQURIS",
     brandName: "+Aquris Telartan Beta", // name as instructed by AUSPHARMA (2026-11-17)
     packSize: "10's", // 1 x 10 per the revised artwork; AUSPHARMA confirmed 10's on 2026-11-30 (briefly 15's)
@@ -241,7 +243,7 @@ const CONFIRMED: Record<string, Partial<typeof products.$inferInsert>> = {
     manufacturerId: "MFR-PURECURE",
     manufacturingLicenceNo: "31/UA/2013",
     schedule: "H",
-    packImageBlob: "/packs/8906219880131.webp",
+    packImageBlob: "/packs/8906219880322.webp",
     storage: "Store protected from light & moisture, at a temperature not exceeding 30°C.",
   },
   // AUSRASTIN GOLD 20: foil, mono and outer carton received 2026-11-12; barcode + QR decoded; Rx + Schedule H box.
