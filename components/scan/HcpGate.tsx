@@ -30,7 +30,7 @@ export function HcpGate({ children, patientInfoShown }: { children: ReactNode; p
       <p className="mt-1 text-sm text-ink">
         The full prescribing information is intended for registered medical practitioners, hospitals and
         laboratories. If you are a patient,{" "}
-        {patientInfoShown ? "please read the patient counselling information above and " : "please read the leaflet in your pack and "}
+        {patientInfoShown ? "please read the patient counselling information above and " : "please "}
         speak to your doctor or pharmacist.
       </p>
       <button

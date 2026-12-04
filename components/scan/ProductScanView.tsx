@@ -49,15 +49,13 @@ function ScanPage({ product: p, view }: { product: ScanProduct; view: ScanView }
   const accent = therapy?.web ?? "#087f75";
   // Until a batch report is published there is nothing to verify, so the scan lands on the package insert.
   const insertFirst = Boolean(view.pil) && view.batchState === "none" && view.selectableBatches.length === 0;
-  const insertBlock = (
+  // No insert on file means no block and no link: packs carry no printed insert, so there is nothing to point to.
+  const insertBlock = view.pil ? (
     <div id="pil" className="scroll-mt-6 lg:col-start-1">
-      {view.pil ? (
-        <PilSections pil={view.pil} gtin={p.gtin} isOlderVersion={view.pilIsOlderVersion} />
-      ) : (
-        <p className="text-sm text-ink-soft">Please read the patient information leaflet inside your pack.</p>
-      )}
+      <PilSections pil={view.pil} gtin={p.gtin} isOlderVersion={view.pilIsOlderVersion} />
     </div>
-  );
+  ) : null;
+  const tileCount = 2 + (p.guide ? 1 : 0) + (view.pil ? 1 : 0);
 
   return (
     <div className="bg-canvas">
@@ -203,9 +201,9 @@ function ScanPage({ product: p, view }: { product: ScanProduct; view: ScanView }
         </section>
 
         {/* Quick links */}
-        <nav aria-label="On this page" className={`grid gap-3 lg:col-start-1 ${p.guide ? "grid-cols-2 sm:grid-cols-4" : "grid-cols-3"}`}>
+        <nav aria-label="On this page" className={`grid gap-3 lg:col-start-1 ${tileCount === 4 ? "grid-cols-2 sm:grid-cols-4" : tileCount === 3 ? "grid-cols-3" : "grid-cols-2"}`}>
           {p.guide ? <Tile href="#guide" label="Easy guide" /> : null}
-          <Tile href="#pil" label="Package insert" />
+          {view.pil ? <Tile href="#pil" label="Package insert" /> : null}
           <Tile href="#manufacturer" label="Manufacturer & WHO-GMP" />
           <Tile href="/report-side-effect" label="Report a side effect" />
         </nav>
