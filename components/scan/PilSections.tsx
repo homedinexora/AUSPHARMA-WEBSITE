@@ -20,7 +20,7 @@ export function PilSections({ pil, gtin, isOlderVersion }: { pil: ScanPil; gtin:
 
       {isOlderVersion ? (
         <p className="rounded-sm bg-verify-50 px-4 py-3 text-sm text-ink">
-          This is the insert packed with your batch. A newer version exists for later batches.
+          This is the insert version for your batch. A newer version exists for later batches.
         </p>
       ) : null}
 
@@ -53,10 +53,6 @@ export function PilSections({ pil, gtin, isOlderVersion }: { pil: ScanPil; gtin:
         >
           Download the approved leaflet (PDF)
         </a>
-      ) : null}
-
-      {pil.sections.length === 0 && !pil.hasPdf ? (
-        <p className="text-sm text-ink-soft">Please read the insert inside your pack.</p>
       ) : null}
 
       <p className="text-xs text-ink-soft">
