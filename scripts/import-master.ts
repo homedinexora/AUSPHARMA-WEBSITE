@@ -246,6 +246,30 @@ const CONFIRMED: Record<string, Partial<typeof products.$inferInsert>> = {
     packImageBlob: "/packs/8906219880322.webp",
     storage: "Store protected from light & moisture, at a temperature not exceeding 30°C.",
   },
+  // AUSPARA 500 15's (Fast Release): Way approved the 15's blister on 2026-12-10 (replaces the 10's); GTIN 8906219880438.
+  // Mock-up built from Akums' carton of 2026-12-15, whose barcode and QR still carry the placeholder 8906219880001.
+  // Schedule left unset until AUSPHARMA confirms it (the artwork has no Rx box).
+  AUS0041: {
+    gtin: "8906219880438",
+    brandName: "AUSPARA 500 TAB 15'S",
+    packSize: "15's",
+    composition: "Each uncoated tablet contains: Paracetamol IP 500 mg (Fast Release)",
+    manufacturerId: "MFR-PURECURE",
+    manufacturingLicenceNo: "31/UA/2013",
+    packImageBlob: "/packs/8906219880438.webp",
+    storage: "Store protected from light & moisture, at a temperature not exceeding 30°C.",
+  },
+  // AUSPANTA DSR 15's: GTIN 8906219880339 (GS1 DataKart 2026-12-10). Mock-up built from Akums' outer carton of 2026-12-12.
+  AUS0058: {
+    gtin: "8906219880339",
+    composition:
+      "Each hard gelatin capsule contains: Pantoprazole Sodium IP eq. to Pantoprazole 40 mg (as Gastro-resistant Pellets); Domperidone IP 30 mg (as Prolonged-release Pellets). Colours: Lake of Indigo Carmine & Lake of Sunset Yellow FCF. Approved colours used in capsule shells.",
+    manufacturerId: "MFR-PURECURE",
+    manufacturingLicenceNo: "31/UA/2013",
+    schedule: "H",
+    packImageBlob: "/packs/8906219880339.webp",
+    storage: "Store protected from light & moisture, at a temperature not exceeding 25°C.",
+  },
   // AUSRASTIN GOLD 20: foil, mono and outer carton received 2026-11-12; barcode + QR decoded; Rx + Schedule H box.
   AUS0088: {
     gtin: "8906219880124",
