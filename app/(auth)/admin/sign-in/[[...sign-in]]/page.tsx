@@ -20,7 +20,7 @@ export default function AdminSignIn() {
         />
         <div className="relative z-10 flex items-center justify-between gap-3">
           <Link href="/" aria-label={`${site.brandName} home`} className="rounded-sm hover:opacity-90">
-            <Logo className="h-5 w-auto" />
+            <Logo className="h-4 w-auto" />
           </Link>
           <Link
             href="/"
