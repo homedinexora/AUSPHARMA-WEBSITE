@@ -1,4 +1,4 @@
-import Link from "next/link";
+import { CategoryBrowser } from "@/components/site/CategoryBrowser";
 import { ProductGrid } from "@/components/site/ProductCard";
 import { VerifyMedicine } from "@/components/site/VerifyMedicine";
 import { listCatalog } from "@/lib/data/catalog";
@@ -71,11 +71,15 @@ export default async function Home() {
   return (
     <>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-hero-from to-hero-to text-white">
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:px-8">
+      <section className="relative overflow-hidden bg-gradient-to-r from-hero-from via-hero-to to-hero-end text-white">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+          <div className="absolute -top-16 right-44 size-110 rounded-full bg-hero-orb opacity-15 blur-3xl" />
+          <div className="absolute -right-16 -bottom-36 size-130 rounded-full bg-hero-orb opacity-10 blur-3xl" />
+        </div>
+        <div className="relative mx-auto grid max-w-7xl gap-10 px-4 py-14 sm:px-6 md:py-20 lg:grid-cols-[1.15fr_1fr] lg:items-center lg:px-8">
           <div>
             <p className="text-sm font-semibold uppercase tracking-wider text-white/80">AUSPHARMA · Quality generics</p>
-            <h1 className="mt-4 text-4xl font-semibold tracking-tight md:text-6xl">Quality generics you can verify</h1>
+            <h1 className="mt-4 text-4xl font-black tracking-tight md:text-6xl">Quality generics you can verify</h1>
             <p className="mt-5 max-w-xl text-lg leading-relaxed text-white/90">
               AUSPHARMA generics are made by WHO-GMP certified manufacturing partners and tested before they reach you.
               Look up the test report for your own pack.
@@ -83,7 +87,16 @@ export default async function Home() {
             <ul className="mt-6 space-y-2">
               {promises.map((t) => (
                 <li key={t} className="flex gap-3 text-white/95">
-                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="mt-0.5 shrink-0" aria-hidden="true">
+                  <svg
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    className="mt-0.5 shrink-0"
+                    aria-hidden="true"
+                  >
                     <path d="m5 12 5 5 9-10" />
                   </svg>
                   {t}
@@ -98,7 +111,7 @@ export default async function Home() {
       {/* Plant to pack */}
       <section aria-labelledby="steps-title" className="bg-white">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
-          <h2 id="steps-title" className="text-3xl font-medium text-brand-600">
+          <h2 id="steps-title" className="text-2xl font-bold tracking-tight text-brand-800 sm:text-3xl">
             From plant to pack
           </h2>
           <p className="mt-2 text-ink-soft">What happens before a strip of AUSPHARMA reaches the shelf.</p>
@@ -121,38 +134,34 @@ export default async function Home() {
       {/* Browse */}
       <section aria-labelledby="browse-title" className="bg-canvas">
         <div className="mx-auto max-w-7xl px-4 py-16 sm:px-6 md:py-20 lg:px-8">
-          <h2 id="browse-title" className="text-3xl font-medium text-brand-600">
+          <h2 id="browse-title" className="text-2xl font-bold tracking-tight text-brand-800 sm:text-3xl">
             Browse by therapy area
           </h2>
-          {areas.length > 0 && (
+          {areas.length > 0 ? (
             <>
               <p className="mt-2 text-ink-soft">
                 Pick a therapy area, then open any medicine to see its pack details and test reports.
               </p>
-              <ul className="mt-8 flex flex-wrap gap-3">
-                {areas.map((t) => (
-                  <li key={t.slug}>
-                    <Link
-                      href={`/therapy/${t.slug}`}
-                      className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-4 py-2 text-sm font-semibold text-ink hover:border-brand-600"
-                    >
-                      <span className="size-2.5 rounded-full" style={{ backgroundColor: t.web }} aria-hidden="true" />
-                      {t.name}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+              <div className="mt-8">
+                <CategoryBrowser
+                  panels={areas.map((t) => {
+                    const items = catalog.filter((p) => p.therapy === t.slug);
+                    return {
+                      slug: t.slug,
+                      name: t.name,
+                      accent: t.web,
+                      count: items.length,
+                      content: <ProductGrid items={items.slice(0, 4)} accent={t.web} compact />,
+                    };
+                  })}
+                />
+              </div>
             </>
+          ) : (
+            <p className="mt-10 rounded-xl bg-white px-5 py-4 text-sm text-ink-soft shadow-card">
+              Product pages are being published. Scan the QR code on your pack to open its page.
+            </p>
           )}
-          <div className="mt-10">
-            {catalog.length > 0 ? (
-              <ProductGrid items={catalog.slice(0, 6)} />
-            ) : (
-              <p className="rounded-md bg-white px-5 py-4 text-sm text-ink-soft shadow-card">
-                Product pages are being published. Scan the QR code on your pack to open its page.
-              </p>
-            )}
-          </div>
         </div>
       </section>
 
@@ -160,7 +169,7 @@ export default async function Home() {
       <section aria-labelledby="coa-title" className="bg-white">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1fr_1.4fr] lg:px-8">
           <div>
-            <h2 id="coa-title" className="text-3xl font-medium text-brand-600">
+            <h2 id="coa-title" className="text-2xl font-bold tracking-tight text-brand-800 sm:text-3xl">
               What the Certificate of Analysis checks
             </h2>
             <p className="mt-3 text-ink-soft">
@@ -188,7 +197,7 @@ export default async function Home() {
       <section aria-labelledby="faq-title" className="bg-canvas">
         <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 sm:px-6 md:py-20 lg:grid-cols-[1fr_1.4fr] lg:px-8">
           <div>
-            <h2 id="faq-title" className="text-3xl font-medium text-brand-600">
+            <h2 id="faq-title" className="text-2xl font-bold tracking-tight text-brand-800 sm:text-3xl">
               Common questions
             </h2>
             <p className="mt-3 text-ink-soft">Short answers about AUSPHARMA generics and how to check them.</p>

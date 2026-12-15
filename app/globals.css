@@ -14,11 +14,16 @@
   --color-brand-800: #08524c;
   --color-brand-900: #06403c;
 
+  /* Mint accent for the current item in the dark header navigation (7.5:1 on brand-800) */
+  --color-mint: #7ce0d3;
+
   --color-cta: #ffb84d;
   --color-verify-600: #0877ad;
   --color-verify-50: #e1f3ff;
   --color-hero-from: #144764;
   --color-hero-to: #12677d;
+  --color-hero-end: #1686a0; /* hero gradient end + soft glow (template) */
+  --color-hero-orb: #4ab6c4;
 
   /* Pack kraft (carton board) for the patient guide and product header; ink on kraft = 5.5:1 */
   --color-kraft: #c69f73;
