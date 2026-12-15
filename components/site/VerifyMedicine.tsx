@@ -19,7 +19,7 @@ export function VerifyMedicine({ options }: { options: VerifyOption[] }) {
   const product = options.find((o) => o.gtin === gtin);
 
   return (
-    <div className="rounded-lg bg-brand-100 p-6 text-ink shadow-card md:p-8">
+    <div className="rounded-2xl border border-line bg-brand-100 p-6 text-ink shadow-xl md:p-8">
       <h2 className="text-2xl font-medium text-brand-700">Verify your medicine</h2>
       <p className="mt-2 text-sm text-ink-soft">
         Choose your medicine and the batch number printed on its pack to see the Certificate of Analysis. Or simply
