@@ -11,6 +11,12 @@ describe("cleanExtractedText", () => {
       "insufficiency, blood flow, first",
     );
   });
+
+  it("drops NUL and other control characters, which Postgres refuses to store", () => {
+    expect(cleanExtractedText("Photosensitivity.\u0000 If serious\tor\u0007 mild\nNext")).toBe(
+      "Photosensitivity. If serious\tor mild\nNext",
+    );
+  });
 });
 
 describe("parseInsert: line joining", () => {
