@@ -18,6 +18,8 @@ export function cleanExtractedText(raw: string): string {
     .replace(//g, "fl")
     .normalize("NFKC")
     .replace(/\r\n?/g, "\n")
+    // NUL etc. from PDF fonts: Postgres cannot store them. Tabs and newlines stay.
+    .replace(/[^\P{Cc}\t\n]/gu, "")
     .replace(/[ \t]+$/gm, "");
 }
 

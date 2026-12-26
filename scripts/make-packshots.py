@@ -42,6 +42,10 @@ def find_panels(a):
                 groups.append([x])
     edges = [x0] + [(g[0] + g[-1]) // 2 for g in groups] + [x1]
     panels = [(edges[i], edges[i + 1]) for i in range(len(edges) - 1)]
+    # a glue flap on the left is not the front: drop narrow leading panels
+    widest = max(b - a for a, b in panels)
+    while panels[0][1] - panels[0][0] < 0.2 * widest:
+        panels.pop(0)
     return k, (y0, y1), panels
 
 

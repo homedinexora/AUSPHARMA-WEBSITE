@@ -71,6 +71,16 @@ const SITES = [
     pinCode: "249403",
     licenceNumbers: "123/UA/2007",
   },
+  {
+    // Akums' own plant, as printed on the AUSPARA 650 carton (Dec 2026).
+    id: "MFR-AKUMS-P19",
+    legalName: "Akums Drugs & Pharmaceuticals Ltd.",
+    address: "Plot No. 19, 20, 21, Sector-6A, I.I.E., SIDCUL, Ranipur",
+    city: "Haridwar",
+    state: "Uttarakhand",
+    pinCode: "249403",
+    licenceNumbers: "10/UA/2004",
+  },
 ];
 
 /** Per-SKU facts read from approved carton artwork (QR/barcode, licence, cautions) and inserts. */
@@ -247,12 +257,13 @@ const CONFIRMED: Record<string, Partial<typeof products.$inferInsert>> = {
     storage: "Store protected from light & moisture, at a temperature not exceeding 30°C.",
   },
   // AUSPARA 500 15's (Fast Release): Way approved the 15's blister on 2026-12-10 (replaces the 10's); GTIN 8906219880438.
-  // Mock-up built from Akums' carton of 2026-12-15, whose barcode and QR still carry the placeholder 8906219880001.
+  // Mock-up matches the carton approved on 2026-12-21; barcode and QR decoded.
   // Schedule left unset until AUSPHARMA confirms it (the artwork has no Rx box).
   AUS0041: {
     gtin: "8906219880438",
     brandName: "AUSPARA 500 TAB 15'S",
     packSize: "15's",
+    packType: "Blister", // from the approved insert
     composition: "Each uncoated tablet contains: Paracetamol IP 500 mg (Fast Release)",
     manufacturerId: "MFR-PURECURE",
     manufacturingLicenceNo: "31/UA/2013",
@@ -269,6 +280,52 @@ const CONFIRMED: Record<string, Partial<typeof products.$inferInsert>> = {
     schedule: "H",
     packImageBlob: "/packs/8906219880339.webp",
     storage: "Store protected from light & moisture, at a temperature not exceeding 25°C.",
+  },
+  // Read from Akums cartons approved 21-24 Dec 2026 (barcode + QR decoded). ACEELO P is the renamed AQURIS PARAFEN;
+  // it keeps the ERP code AQU0466, which the POs use. AUSMETFOR 500 and TELARTAN 40 changed from 10's to 15's.
+  AQU0466: {
+    brand: "ACEELO",
+    brandName: "ACEELO P TAB 10'S",
+    gtin: "8906219880179",
+    composition: "Each film coated tablet contains: Aceclofenac IP 100 mg; Paracetamol IP 325 mg. Colours: Sunset Yellow FCF & Titanium Dioxide IP",
+    manufacturerId: "MFR-PURECURE",
+    manufacturingLicenceNo: "31/UA/2013",
+    schedule: "H",
+    packImageBlob: "/packs/8906219880179.webp",
+    storage: "Store protected from moisture, at a temperature not exceeding 30°C.",
+  },
+  // Schedule left unset, as for AUSPARA 500: the carton has no Rx or Schedule box.
+  AUS0067: {
+    gtin: "8906219880377",
+    composition: "Each uncoated tablet contains: Paracetamol IP 650 mg",
+    packType: "Blister", // from the approved insert
+    manufacturerId: "MFR-AKUMS-P19",
+    manufacturingLicenceNo: "10/UA/2004",
+    packImageBlob: "/packs/8906219880377.webp",
+    storage: "Store protected from light & moisture, at a temperature not exceeding 30°C.",
+  },
+  AUS0051: {
+    brandName: "AUSMETFOR 500 TAB 15'S",
+    gtin: "8906219880360",
+    packSize: "15's",
+    packType: "Blister", // from the approved foil
+    composition: "Each uncoated tablet contains: Metformin Hydrochloride IP 500 mg",
+    manufacturerId: "MFR-PURECURE",
+    manufacturingLicenceNo: "31/UA/2013",
+    schedule: "G",
+    packImageBlob: "/packs/8906219880360.webp",
+    storage: "Store protected from light & moisture, at a temperature not exceeding 30°C.",
+  },
+  AQU0419: {
+    brandName: "+Aquris Telartan 40",
+    gtin: "8906219880384",
+    packSize: "15's",
+    composition: "Each uncoated tablet contains: Telmisartan IP 40 mg",
+    manufacturerId: "MFR-PURECURE",
+    manufacturingLicenceNo: "31/UA/2013",
+    schedule: "H",
+    packImageBlob: "/packs/8906219880384.webp",
+    storage: "Store protected from light & moisture, at a temperature not exceeding 30°C.",
   },
   // AUSRASTIN GOLD 20: foil, mono and outer carton received 2026-11-12; barcode + QR decoded; Rx + Schedule H box.
   AUS0088: {
